@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BUYORA | Your World. One Store.</title>
+<meta name="description" content="BUYORA is a modern online store for fashion, electronics, beauty, home, sports, baby and travel products in South Africa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#5b21b6;--bright:#9b1fff;--lav:#e6dcfa;--soft:#f5f2fb;--ink:#1a1326;--grey:#6b6478;--line:#e4def0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.5}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header{background:#0a0612;position:sticky;top:0;z-index:40}
+.top{display:flex;align-items:center;gap:12px;padding:8px 0}
+.top img{height:38px;width:auto;display:block}
+.search{flex:1;display:none}
+.search input,.mobsearch input{width:100%;padding:11px 16px;border-radius:999px;border:2px solid #3b2a63;background:#160e26;color:#fff}
+.search input::placeholder,.mobsearch input::placeholder{color:#a79cc4}
+.mobsearch{padding:0 0 10px}
+.cartbtn{margin-left:auto;background:var(--bright);color:#fff;border:0;border-radius:999px;padding:10px 16px;font-weight:600;display:flex;gap:8px;align-items:center}
+.cartbtn span{background:#fff;color:var(--deep);border-radius:999px;min-width:22px;padding:0 6px;font-size:.85rem;text-align:center}
+.hero a{display:block;background:#000}
+.hero img{width:100%;display:block}
+.strip{background:var(--deep);color:#fff;text-align:center;font-size:.85rem;padding:8px 12px}
+section{padding:40px 0}
+h2{font-size:1.6rem;font-weight:800;margin-bottom:14px}
+.cats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.cat{background:var(--soft);border:2px solid transparent;border-radius:14px;padding:18px 10px;text-align:center;font-weight:600;font-size:.95rem}
+.cat i{display:block;font-style:normal;font-size:2rem;margin-bottom:4px}
+.cat:hover,.cat.on{border-color:var(--bright);background:var(--lav)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.tools select{padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:#fff;flex:1;min-width:140px}
+.note{background:var(--soft);border-left:4px solid var(--bright);padding:10px 14px;font-size:.9rem;color:var(--grey);margin-bottom:18px;border-radius:4px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:left;padding:0}
+.card:hover{box-shadow:0 8px 24px rgba(91,33,182,.16)}
+.pic{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:4rem;position:relative}
+.tag{position:absolute;top:8px;left:8px;background:#e11d74;color:#fff;font-size:.72rem;font-weight:800;padding:2px 8px;border-radius:999px}
+.info{padding:10px 12px 14px}
+.info small{color:var(--grey);font-size:.78rem}
+.info h3{font-size:.95rem;font-weight:600;margin:2px 0 6px}
+.price{font-weight:800;color:var(--deep)}
+.price s{color:var(--grey);font-weight:400;font-size:.85rem;margin-left:6px}
+.empty{padding:40px 0;text-align:center;color:var(--grey)}
+.why{background:var(--soft)}
+.why .grid{grid-template-columns:1fr}
+.why div div{background:#fff;border-radius:14px;padding:18px}
+footer{background:#0a0612;color:#b9afd2;padding:32px 0;text-align:center;font-size:.9rem}
+footer img{height:34px;margin-bottom:10px}
+footer a{color:#d3b5ff}
+.ov{position:fixed;inset:0;background:rgba(10,6,18,.6);z-index:60;display:none}
+.ov.show{display:block}
+.panel{position:absolute;background:#fff;overflow:auto}
+#pm .panel{left:50%;top:50%;transform:translate(-50%,-50%);width:min(94vw,760px);max-height:92vh;border-radius:16px}
+#cd .panel{right:0;top:0;bottom:0;width:min(100vw,420px);padding:18px;display:flex;flex-direction:column}
+.pm-grid{display:grid;gap:0}
+.pm-grid .pic{font-size:6rem;aspect-ratio:4/3}
+.pm-body{padding:18px}
+.x{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:0;background:#fff;font-size:1.3rem;box-shadow:0 2px 8px rgba(0,0,0,.2);z-index:2}
+.opt{margin:14px 0 4px;font-weight:600;font-size:.9rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{padding:8px 14px;border:2px solid var(--line);background:#fff;border-radius:10px;font-weight:600}
+.chips button.on{border-color:var(--bright);background:var(--lav)}
+.sw{width:34px;height:34px;border-radius:50%!important;padding:0!important}
+.row{display:flex;align-items:center;gap:10px;margin-top:16px}
+.qty{display:flex;align-items:center;border:2px solid var(--line);border-radius:10px}
+.qty button{width:36px;height:36px;border:0;background:none;font-size:1.2rem}
+.qty b{min-width:28px;text-align:center}
+.btn{background:var(--deep);color:#fff;border:0;border-radius:10px;padding:13px 20px;font-weight:800}
+.btn:hover{background:var(--bright)}
+.btn.full{width:100%}
+.item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.item .pic{width:60px;height:60px;aspect-ratio:auto;font-size:1.8rem;border-radius:10px;flex:none}
+.item p{font-size:.85rem;color:var(--grey)}
+.item .qty{transform:scale(.85);transform-origin:left}
+.cd-list{flex:1;overflow:auto}
+form label{display:block;font-size:.85rem;font-weight:600;margin-top:10px}
+form input,form textarea{width:100%;padding:11px;border:2px solid var(--line);border-radius:10px;font:inherit}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:1.1rem;padding:12px 0}
+.small{font-size:.8rem;color:var(--grey)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
+@media(min-width:760px){
+.top img{height:46px}
+.search{display:block}
+.mobsearch{display:none}
+.cats{grid-template-columns:repeat(4,1fr)}
+.grid{grid-template-columns:repeat(4,1fr)}
+.why .grid{grid-template-columns:repeat(3,1fr)}
+.pm-grid{grid-template-columns:1fr 1fr}
+.pm-grid .pic{aspect-ratio:auto;min-height:100%}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="wrap">
+<div class="top">
+<a href="#top"><img src="logo.png" alt="BUYORA"></a>
+<div class="search"><input id="q1" type="search" placeholder="Search for products" aria-label="Search products"></div>
+<button class="cartbtn" id="openCart" aria-label="Open cart">Cart <span id="cnt">0</span></button>
+</div>
+<div class="mobsearch"><input id="q2" type="search" placeholder="Search for products" aria-label="Search products"></div>
+</div>
+</header>
+
+<main id="top">
+<div class="hero"><a href="#shop"><img src="hero.png" alt="BUYORA. Shop smarter. Live better. Fashion, electronics, beauty, home and more. Shop now"></a></div>
+<div class="strip">Your World. One Store.</div>
+
+<section>
+<div class="wrap">
+<h2>Shop by category</h2>
+<div class="cats" id="cats"></div>
+</div>
+</section>
+
+<section id="shop" style="padding-top:0">
+<div class="wrap">
+<h2 id="shopTitle">All products</h2>
+<div class="tools">
+<select id="price" aria-label="Filter by price">
+<option value="0-99999">Any price</option>
+<option value="0-200">Under R200</option>
+<option value="200-500">R200 to R500</option>
+<option value="500-99999">Over R500</option>
+</select>
+<select id="sort" aria-label="Sort products">
+<option value="feat">Featured</option>
+<option value="low">Price: low to high</option>
+<option value="high">Price: high to low</option>
+</select>
+</div>
+<p class="note">These are sample products so you can see how the store works. Your real products, photos and prices will be added from the admin dashboard.</p>
+<div class="grid" id="grid"></div>
+<p class="empty" id="empty" hidden>No products match your search. Try another category or price.</p>
+</div>
+</section>
+
+<section class="why">
+<div class="wrap">
+<h2>Why shop at BUYORA</h2>
+<div class="grid">
+<div><div><h3>One store for everything</h3><p>Fashion, electronics, beauty, home, sports, baby and travel essentials in one place.</p></div></div>
+<div><div><h3>Easy on your phone</h3><p>Search, filter, pick your size and colour, and check out in a few taps.</p></div></div>
+<div><div><h3>Prices in Rands</h3><p>Clear South African Rand pricing, with order tracking coming soon.</p></div></div>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<img src="logo.png" alt="BUYORA">
+<p>Your World. One Store.</p>
+<p style="margin-top:6px">&copy; BUYORA. Website by <a href="https://novawebatelier26.co.za">NovaWeb Atelier26</a></p>
+</div>
+</footer>
+
+<div class="ov" id="pm" aria-hidden="true"><div class="panel" role="dialog" aria-modal="true" aria-label="Product details"><button class="x" data-close aria-label="Close">&times;</button><div id="pmBody"></div></div></div>
+
+<div class="ov" id="cd" aria-hidden="true"><div class="panel" role="dialog" aria-modal="true" aria-label="Shopping cart"><div id="cdBody" style="display:flex;flex-direction:column;height:100%"></div></div></div>
+
+<script>
+const CATS=[
+{n:"Fashion & Clothing",i:"👗",h:285},{n:"Shoes & Accessories",i:"👟",h:260},{n:"Electronics",i:"🎧",h:245},{n:"Home & Living",i:"🏠",h:300},
+{n:"Beauty & Personal Care",i:"💄",h:320},{n:"Sports & Fitness",i:"🏋️",h:230},{n:"Baby & Kids",i:"🧸",h:275},{n:"Travel & Lifestyle",i:"🧳",h:255}];
+const CL=[["Black","#1a1326"],["White","#f2f2f2"],["Purple","#7c3aed"],["Pink","#ec6aa8"]];
+const SZ=["S","M","L","XL"],SH=["5","6","7","8","9"];
+const P=[
+{id:1,n:"Oversized Hoodie",c:0,p:299,o:399,i:"🧥",s:SZ,k:CL,d:"Soft fleece hoodie with a relaxed fit. Easy to dress up or down."},
+{id:2,n:"Summer Floral Dress",c:0,p:259,i:"👗",s:SZ,k:CL,d:"Light, flowing dress for warm days."},
+{id:3,n:"Classic Cotton T-Shirt",c:0,p:129,i:"👕",s:SZ,k:CL,d:"Everyday crew-neck tee in soft cotton."},
+{id:4,n:"Street Sneakers",c:1,p:549,o:699,i:"👟",s:SH,k:CL,d:"Comfortable cushioned sneakers for daily wear."},
+{id:5,n:"Everyday Handbag",c:1,p:289,i:"👜",k:CL,d:"Roomy handbag with a zip closure and inner pocket."},
+{id:6,n:"Wireless Earbuds",c:2,p:349,o:449,i:"🎧",k:CL.slice(0,2),d:"Bluetooth earbuds with a charging case."},
+{id:7,n:"Smartwatch Fit",c:2,p:599,i:"⌚",k:CL.slice(0,2),d:"Track steps, heart rate and notifications."},
+{id:8,n:"Fast Phone Charger",c:2,p:99,i:"🔌",d:"Compact fast charger for most phones."},
+{id:9,n:"Ceramic Mug Set",c:3,p:179,i:"☕",d:"Set of four mugs for your kitchen."},
+{id:10,n:"Cosy Bedroom Throw",c:3,p:219,i:"🛏️",k:CL.slice(1,4),d:"Warm, soft throw blanket."},
+{id:11,n:"Glow Skincare Kit",c:4,p:249,o:329,i:"🧴",d:"Cleanser, toner and moisturiser starter kit."},
+{id:12,n:"Makeup Brush Set",c:4,p:159,i:"💄",d:"Ten soft brushes in a handy pouch."},
+{id:13,n:"Yoga Mat",c:5,p:199,i:"🧘",k:CL.slice(2,4),d:"Non-slip mat with good cushioning."},
+{id:14,n:"Dumbbell Pair 5kg",c:5,p:329,i:"🏋️",d:"Two 5 kg dumbbells for home workouts."},
+{id:15,n:"Soft Plush Teddy",c:6,p:149,i:"🧸",d:"Super-soft plush toy for little ones."},
+{id:16,n:"Travel Backpack",c:7,p:379,o:459,i:"🎒",k:CL.slice(0,3),d:"Durable backpack with a padded laptop pocket."}];
+const $=s=>document.querySelector(s);
+const R=n=>"R"+n.toLocaleString("en-ZA");
+const bg=c=>`background:linear-gradient(135deg,hsl(${CATS[c].h} 70% 92%),hsl(${CATS[c].h} 60% 80%))`;
+let cart=[];try{cart=JSON.parse(localStorage.getItem("buyora_cart")||"[]")}catch(e){}
+const save=()=>{try{localStorage.setItem("buyora_cart",JSON.stringify(cart))}catch(e){}};
+const F={q:"",cat:-1};
+
+function drawCats(){
+$("#cats").innerHTML=CATS.map((c,i)=>`<button class="cat${F.cat===i?" on":""}" data-cat="${i}"><i>${c.i}</i>${c.n}</button>`).join("");
+}
+function drawGrid(){
+const [lo,hi]=$("#price").value.split("-").map(Number),s=$("#sort").value,q=F.q.toLowerCase();
+let l=P.filter(x=>(F.cat<0||x.c===F.cat)&&x.p>=lo&&x.p<=hi&&(x.n+" "+CATS[x.c].n).toLowerCase().includes(q));
+if(s==="low")l.sort((a,b)=>a.p-b.p);if(s==="high")l.sort((a,b)=>b.p-a.p);
+$("#shopTitle").textContent=F.cat<0?"All products":CATS[F.cat].n;
+$("#empty").hidden=l.length>0;
+$("#grid").innerHTML=l.map(x=>`<button class="card" data-id="${x.id}"><div class="pic" style="${bg(x.c)}">${x.o?`<span class="tag">-${Math.round((1-x.p/x.o)*100)}%</span>`:""}${x.i}</div><div class="info"><small>${CATS[x.c].n}</small><h3>${x.n}</h3><div class="price">${R(x.p)}${x.o?`<s>${R(x.o)}</s>`:""}</div></div></button>`).join("");
+}
+function show(id){const e=$(id);e.classList.add("show");e.setAttribute("aria-hidden","false")}
+function hide(e){e.classList.remove("show");e.setAttribute("aria-hidden","true")}
+
+let cur,sel;
+function openP(id){
+cur=P.find(x=>x.id===id);sel={s:cur.s?cur.s[0]:"",k:cur.k?cur.k[0][0]:"",q:1};
+drawP();show("#pm");
+}
+function drawP(){
+const x=cur;
+$("#pmBody").innerHTML=`<div class="pm-grid"><div class="pic" style="${bg(x.c)}">${x.i}</div><div class="pm-body"><small>${CATS[x.c].n}</small><h2 style="margin:4px 0">${x.n}</h2><div class="price" style="font-size:1.4rem">${R(x.p)}${x.o?`<s>${R(x.o)}</s>`:""}</div><p style="margin-top:8px;color:var(--grey)">${x.d}</p>
+${x.s?`<div class="opt">Size</div><div class="chips">${x.s.map(v=>`<button data-sz="${v}" class="${sel.s===v?"on":""}">${v}</button>`).join("")}</div>`:""}
+${x.k?`<div class="opt">Colour: ${sel.k}</div><div class="chips">${x.k.map(v=>`<button class="sw ${sel.k===v[0]?"on":""}" data-cl="${v[0]}" aria-label="${v[0]}" style="background:${v[1]}"></button>`).join("")}</div>`:""}
+<div class="row"><div class="qty"><button data-q="-1" aria-label="Less">&minus;</button><b>${sel.q}</b><button data-q="1" aria-label="More">+</button></div><button class="btn" style="flex:1" id="add">Add to cart</button></div></div></div>`;
+}
+function add(){
+const key=[cur.id,sel.s,sel.k].join("|"),f=cart.find(i=>i.key===key);
+if(f)f.q+=sel.q;else cart.push({key,id:cur.id,s:sel.s,k:sel.k,q:sel.q});
+save();count();hide($("#pm"));drawCart("list");show("#cd");
+}
+const total=()=>cart.reduce((t,i)=>t+P.find(x=>x.id===i.id).p*i.q,0);
+const count=()=>{$("#cnt").textContent=cart.reduce((t,i)=>t+i.q,0)};
+
+function drawCart(view,order){
+const b=$("#cdBody"),head=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h2 style="margin:0">${view==="co"?"Checkout":"Your cart"}</h2><button class="x" style="position:static" data-close aria-label="Close">&times;</button></div>`;
+if(view==="done"){b.innerHTML=head.replace("Your cart","Thank you")+`<div class="cd-list"><p style="font-weight:800;font-size:1.2rem;color:var(--deep)">Order ${order.no} received</p><p style="margin-top:8px">Thank you, ${order.name}. We have your order request for ${R(order.t)}.</p><p class="small" style="margin-top:12px">This is a demo checkout, so no payment was taken. Real payments, confirmations and order tracking will be added with the next stages of the store.</p></div><button class="btn full" data-close>Continue shopping</button>`;return}
+if(!cart.length){b.innerHTML=head+`<div class="cd-list"><p class="empty">Your cart is empty.</p></div><button class="btn full" data-close>Start shopping</button>`;return}
+const list=cart.map(i=>{const x=P.find(p=>p.id===i.id);return `<div class="item"><div class="pic" style="${bg(x.c)}">${x.i}</div><div style="flex:1"><b>${x.n}</b><p>${[i.s,i.k].filter(Boolean).join(" / ")||"&nbsp;"}</p><div class="qty"><button data-ci="${i.key}" data-d="-1" aria-label="Less">&minus;</button><b>${i.q}</b><button data-ci="${i.key}" data-d="1" aria-label="More">+</button></div></div><div style="text-align:right"><b>${R(x.p*i.q)}</b><br><button data-rm="${i.key}" class="small" style="border:0;background:none;text-decoration:underline">Remove</button></div></div>`}).join("");
+if(view==="list"){b.innerHTML=head+`<div class="cd-list">${list}</div><div class="tot"><span>Subtotal</span><span>${R(total())}</span></div><p class="small" style="margin-bottom:10px">Delivery is confirmed after you place your order.</p><button class="btn full" data-go="co">Checkout</button>`}
+else{b.innerHTML=head+`<form id="co" class="cd-list"><label>Full name<input name="n" required autocomplete="name"></label><label>Phone number<input name="p" type="tel" required autocomplete="tel"></label><label>Email (optional)<input name="e" type="email" autocomplete="email"></label><label>Delivery address<textarea name="a" rows="3" required autocomplete="street-address"></textarea></label><div class="tot"><span>Total</span><span>${R(total())}</span></div><button class="btn full">Place order</button><p class="small" style="margin-top:8px">Demo checkout: no payment is taken yet.</p><button type="button" class="small" data-go="list" style="border:0;background:none;text-decoration:underline;margin-top:6px">Back to cart</button></form>`}
+}
+
+document.addEventListener("click",e=>{
+const t=e.target.closest("button,.ov");if(!t)return;
+const d=t.dataset;
+if(t.classList.contains("ov")&&e.target===t)return hide(t);
+if(d.cat!==undefined){F.cat=F.cat===+d.cat?-1:+d.cat;drawCats();drawGrid();$("#shop").scrollIntoView();return}
+if(d.id){openP(+d.id);return}
+if(d.close!==undefined){document.querySelectorAll(".ov").forEach(hide);return}
+if(d.sz){sel.s=d.sz;drawP();return}
+if(d.cl){sel.k=d.cl;drawP();return}
+if(d.q){sel.q=Math.max(1,sel.q+ +d.q);drawP();return}
+if(t.id==="add"){add();return}
+if(t.id==="openCart"){drawCart("list");show("#cd");return}
+if(d.ci){const i=cart.find(x=>x.key===d.ci);i.q=Math.max(1,i.q+ +d.d);save();count();drawCart("list");return}
+if(d.rm){cart=cart.filter(x=>x.key!==d.rm);save();count();drawCart("list");return}
+if(d.go){drawCart(d.go)}
+});
+document.addEventListener("submit",e=>{
+if(e.target.id!=="co")return;e.preventDefault();
+const f=new FormData(e.target),o={no:"BUY-"+Math.floor(100000+Math.random()*900000),name:f.get("n"),t:total()};
+cart=[];save();count();drawCart("done",o);
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".ov").forEach(hide)});
+["#q1","#q2"].forEach(s=>$(s).addEventListener("input",e=>{F.q=e.target.value;$("#q1").value=$("#q2").value=F.q;drawGrid()}));
+["#price","#sort"].forEach(s=>$(s).addEventListener("change",drawGrid));
+drawCats();drawGrid();count();
+</script>
+</body>
+</html>
